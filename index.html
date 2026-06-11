@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard EVOTY & HAUS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav>
+  <div class="nav-title">⚡ <span>EVOTY</span> &amp; <span style="color:var(--amber)">HAUS!</span> &nbsp;PROJECT DASHBOARD</div>
+  <div class="nav-right">
+    <span class="last-sync" id="last-sync">Belum disinkronkan</span>
+    <button class="btn-sync" id="btn-sync" onclick="syncAll()">🔄 Sync Data</button>
+  </div>
+</nav>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('combined')">📊 Overview</div>
+  <div class="tab" onclick="switchTab('evoty')">🛠️ EVOTY</div>
+  <div class="tab" onclick="switchTab('haus')">🏪 HAUS!</div>
+</div>
+
+<main>
+
+  <!-- ========== COMBINED OVERVIEW ========== -->
+  <div class="panel active" id="panel-combined">
+
+    <!-- Baris 1: Kartu EVOTY -->
+    <div class="metrics">
+      <div class="metric-card cyan"  data-card="evoty-total"    onclick="toggleCardExpand('evoty-total',    'Semua Task EVOTY',   'var(--cyan)')">
+        <div class="metric-label">Total Task Evoty</div>
+        <div class="metric-value" id="cm-total-evoty">—</div>
+        <div class="metric-hint">Klik untuk lihat detail ▾</div>
+      </div>
+      <div class="metric-card green" data-card="evoty-finish"   onclick="toggleCardExpand('evoty-finish',   'EVOTY Selesai',      'var(--green)')">
+        <div class="metric-label">Evoty Selesai</div>
+        <div class="metric-value" id="cm-evoty-finish">—</div>
+        <div class="metric-hint">Klik untuk lihat detail ▾</div>
+      </div>
+      <div class="metric-card amber" data-card="evoty-progress" onclick="toggleCardExpand('evoty-progress', 'EVOTY On Progress',  'var(--amber)')">
+        <div class="metric-label">Evoty On Progress</div>
+        <div class="metric-value" id="cm-evoty-progress">—</div>
+        <div class="metric-hint">Klik untuk lihat detail ▾</div>
+      </div>
+      <div class="metric-card slate" data-card="evoty-notstart" onclick="toggleCardExpand('evoty-notstart', 'EVOTY Not Start',    'var(--slate)')">
+        <div class="metric-label">Evoty Not Start</div>
+        <div class="metric-value" id="cm-evoty-notstart">—</div>
+        <div class="metric-hint">Klik untuk lihat detail ▾</div>
+      </div>
+    </div>
+
+    <!-- Expand panel EVOTY -->
+    <div class="metrics-expand" id="expand-evoty-total"></div>
+    <div class="metrics-expand" id="expand-evoty-finish"></div>
+    <div class="metrics-expand" id="expand-evoty-progress"></div>
+    <div class="metrics-expand" id="expand-evoty-notstart"></div>
+
+    <!-- Baris 2: Kartu HAUS -->
+    <div class="metrics">
+      <div class="metric-card amber" data-card="haus-total"        onclick="toggleCardExpand('haus-total',        'Semua Ticket HAUS',  'var(--amber)')">
+        <div class="metric-label">Total Ticket Haus</div>
+        <div class="metric-value" id="cm-total-haus">—</div>
+        <div class="metric-hint">Klik untuk lihat detail ▾</div>
+      </div>
+      <div class="metric-card green" data-card="haus-solved"       onclick="toggleCardExpand('haus-solved',       'HAUS Solved',        'var(--green)')">
+        <div class="metric-label">Haus Solved</div>
+        <div class="metric-value" id="cm-haus-solved">—</div>
+        <div class="metric-hint">Klik untuk lihat detail ▾</div>
+      </div>
+      <div class="metric-card red"   data-card="haus-notcompleted" onclick="toggleCardExpand('haus-notcompleted', 'HAUS Not Completed', 'var(--red)')">
+        <div class="metric-label">Not Completed</div>
+        <div class="metric-value" id="cm-haus-open">—</div>
+        <div class="metric-hint">Klik untuk lihat detail ▾</div>
+      </div>
+    </div>
+
+    <!-- Expand panel HAUS -->
+    <div class="metrics-expand" id="expand-haus-total"></div>
+    <div class="metrics-expand" id="expand-haus-solved"></div>
+    <div class="metrics-expand" id="expand-haus-notcompleted"></div>
+
+    <div class="section-title">Log Terbaru — Gabungan</div>
+    <div class="table-wrap">
+      <div class="table-header">
+        <h3>⚠️ Issue Log Terintegrasi</h3>
+        <input class="table-search" type="text" placeholder="Cari..." oninput="filterTable('combined-table', this.value)" />
+      </div>
+      <div style="overflow-x:auto">
+        <table id="combined-table">
+          <thead><tr>
+            <th>Sumber</th><th>Area / Store</th><th>Pekerjaan / Issue</th><th>Keterangan</th><th>Status</th>
+          </tr></thead>
+          <tbody id="combined-tbody"><tr class="loading-row"><td colspan="5">⏳ Tekan "Sync Data" untuk memuat…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== EVOTY ========== -->
+  <div class="panel" id="panel-evoty">
+    <div class="metrics">
+      <div class="metric-card cyan"  data-card="e-total"    onclick="toggleCardExpand('evoty-total',    'Semua Task EVOTY',  'var(--cyan)')">
+        <div class="metric-label">Total Task</div>
+        <div class="metric-value" id="e-total">—</div>
+        <div class="metric-hint">Klik untuk lihat detail ▾</div>
+      </div>
+      <div class="metric-card green" data-card="e-finish"   onclick="toggleCardExpand('evoty-finish',   'EVOTY Selesai',     'var(--green)')">
+        <div class="metric-label">Finish</div>
+        <div class="metric-value" id="e-finish">—</div>
+        <div class="metric-hint">Klik untuk lihat detail ▾</div>
+      </div>
+      <div class="metric-card amber" data-card="e-progress" onclick="toggleCardExpand('evoty-progress', 'EVOTY On Progress', 'var(--amber)')">
+        <div class="metric-label">On Progress</div>
+        <div class="metric-value" id="e-progress">—</div>
+        <div class="metric-hint">Klik untuk lihat detail ▾</div>
+      </div>
+      <div class="metric-card slate" data-card="e-notstart" onclick="toggleCardExpand('evoty-notstart', 'EVOTY Not Start',   'var(--slate)')">
+        <div class="metric-label">Not Start</div>
+        <div class="metric-value" id="e-notstart">—</div>
+        <div class="metric-hint">Klik untuk lihat detail ▾</div>
+      </div>
+    </div>
+
+    <div class="section-title">Progress per Area — Tracker</div>
+    <div class="progress-list" id="evoty-progress-list">
+      <div class="empty-state">⏳ Tekan "Sync Data" untuk memuat…</div>
+    </div>
+
+    <div class="section-title">Daily Report</div>
+    <div class="table-wrap">
+      <div class="table-header">
+        <h3>📋 Log Harian EVOTY</h3>
+        <input class="table-search" type="text" placeholder="Cari..." oninput="filterTable('evoty-daily-table', this.value)" />
+      </div>
+      <div style="overflow-x:auto">
+        <table id="evoty-daily-table">
+          <thead><tr>
+            <th>Tgl</th><th>Lokasi</th><th>Area</th><th>Pekerjaan</th><th>Hasil</th><th>Teknisi</th>
+          </tr></thead>
+          <tbody id="evoty-daily-tbody"><tr class="loading-row"><td colspan="6">⏳ Tekan "Sync Data" untuk memuat…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== HAUS ========== -->
+  <div class="panel" id="panel-haus">
+    <div class="metrics">
+      <div class="metric-card amber" data-card="h-total"        onclick="toggleCardExpand('haus-total',        'Semua Ticket HAUS',  'var(--amber)')">
+        <div class="metric-label">Total Ticket</div>
+        <div class="metric-value" id="h-total">—</div>
+        <div class="metric-hint">Klik untuk lihat detail ▾</div>
+      </div>
+      <div class="metric-card green" data-card="h-solved"       onclick="toggleCardExpand('haus-solved',       'HAUS Solved',        'var(--green)')">
+        <div class="metric-label">Solved</div>
+        <div class="metric-value" id="h-solved">—</div>
+        <div class="metric-hint">Klik untuk lihat detail ▾</div>
+      </div>
+      <div class="metric-card red"   data-card="h-notcompleted" onclick="toggleCardExpand('haus-notcompleted', 'HAUS Not Completed', 'var(--red)')">
+        <div class="metric-label">Not Completed</div>
+        <div class="metric-value" id="h-open">—</div>
+        <div class="metric-hint">Klik untuk lihat detail ▾</div>
+      </div>
+      <div class="metric-card slate" data-card="h-pending"      onclick="toggleCardExpand('haus-pending',      'HAUS Pending',       'var(--slate)')">
+        <div class="metric-label">Pending</div>
+        <div class="metric-value" id="h-pending">—</div>
+        <div class="metric-hint">Klik untuk lihat detail ▾</div>
+      </div>
+    </div>
+
+    <!-- Expand panel tab HAUS -->
+    <div class="metrics-expand" id="expand-haus-pending"></div>
+
+    <div class="section-title">Tracker Tiket HAUS!</div>
+    <div class="table-wrap">
+      <div class="table-header">
+        <h3>🏪 Ticket Log HAUS!</h3>
+        <input class="table-search" type="text" placeholder="Cari store / issue..." oninput="filterTable('haus-table', this.value)" />
+      </div>
+      <div style="overflow-x:auto">
+        <table id="haus-table">
+          <thead><tr>
+            <th>No Ticket</th><th>Nama Store</th><th>Tipe Issue</th><th>Detail Problem</th><th>PIC</th><th>Status</th><th>Tanggal</th>
+          </tr></thead>
+          <tbody id="haus-tbody"><tr class="loading-row"><td colspan="7">⏳ Tekan "Sync Data" untuk memuat…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<div id="toast"></div>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
